@@ -43,25 +43,25 @@ def handle_controller_data(characteristic, packet):
     if len(packet) < 28:
         return
     #deconstruit le packet, un int tout les 4 byte
-    axe1x = int.from_bytes(packet[0:4], "little", signed=True)
-    axe1y = int.from_bytes(packet[4:8], "little", signed=True)
+    axe1y = int.from_bytes(packet[0:4], "little", signed=True)
+    axe1x = int.from_bytes(packet[4:8], "little", signed=True)
 
-    axe2x = int.from_bytes(packet[8:12], "little", signed=True)
-    axe2y = int.from_bytes(packet[12:16], "little", signed=True)
+    axe2y = int.from_bytes(packet[8:12], "little", signed=True)
+    axe2x = int.from_bytes(packet[12:16], "little", signed=True)
     #array de boutton 
     bouttons = []
 
   
     #applique les valeur au joystick de gauche
     gamepad.left_joystick(
-    x_value=axe1x,
-    y_value=axe1y
+    x_value=axe2x,
+    y_value=axe2y
     )
 
     #applique les valeur au joystick de droite
     gamepad.right_joystick(
-    x_value=axe2x,
-    y_value=axe2y
+    x_value=axe1x,
+    y_value=axe1y
     )
     
     #les bouttons sont apres les axe, un byte par boutton
